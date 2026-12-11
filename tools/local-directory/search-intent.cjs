@@ -1,0 +1,122 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const verticals = require('./verticals.cjs');
+const researched = require('./city-research.json');
+const root = path.resolve(__dirname, '../..');
+const origin = 'https://consumersupporthelp.com';
+const brand = 'Consumer Support Help';
+
+// These descriptions name the decisions each guide actually covers.
+const intent = {
+  ssdi: ['SSDI Application Help', 'Start with the Social Security disability application checklist, then confirm the SSA office for your ZIP code and gather your work and treatment records.', 'SSDI application checklist'],
+  aca: ['Health Insurance Marketplace', 'Find the official Marketplace for your state and compare health plans by ZIP code. Check your doctors, prescriptions, deductible and estimated costs before choosing.', 'Compare Marketplace plans'],
+  medicare: ['Medicare Plan Comparison', 'Compare Medicare plans by ZIP code and confirm whether the plan covers your hospital, doctors and prescriptions. Check the exact facility and treating clinician separately.', 'Check Medicare networks and costs'],
+  'final-expense': ['Burial & Final Expense Insurance', 'Compare itemized funeral costs with any benefits or savings you already have. When comparing burial insurance, check the benefit amount, premium and when full coverage begins.', 'Compare burial insurance and funeral costs'],
+  'auto-insurance': ['Auto Insurance Quotes', 'Compare car insurance quotes with the same drivers, vehicles, garaging ZIP code, limits and deductibles. Ask for the total policy cost including payment fees.', 'Compare auto insurance quotes'],
+  'home-insurance': ['Homeowners Insurance Quotes', 'Compare home insurance quotes for the same dwelling limit and deductibles. Check how each policy treats roof damage, flooding, water backup and replacement cost.', 'Compare homeowners insurance quotes'],
+  'appliance-repair': ['Appliance Repair', 'Check the appliance recall and warranty status, then compare the diagnostic fee, repair warranty and total cost of repair with an installed replacement.', 'Compare appliance repair and replacement'],
+  'bathroom-remodeling': ['Bathroom Remodeling', 'Compare bathroom remodel quotes for the same fixtures and layout. Ask who handles waterproofing, ventilation, permits and repairs to hidden damage.', 'Compare bathroom remodel quotes'],
+  electrical: ['Electrician Hiring Guide', 'Tell the electrician which circuit, panel or equipment needs attention. Compare written estimates for the same work, permit responsibility and any proposed panel upgrade.', 'Compare electrician estimates'],
+  flooring: ['Flooring Installation', 'Compare flooring installation quotes for the same material and square footage. Ask how each estimate prices removal, subfloor prep, moisture testing and transitions.', 'Compare flooring installation estimates'],
+  gutters: ['Gutter Installation', 'Compare gutter installation quotes using the same measured length, size and material. Get the downspout layout and discharge points in writing.', 'Compare gutter installation quotes'],
+  hvac: ['HVAC Repair & Replacement', 'Ask for the heating or cooling diagnosis in writing. Compare repair and replacement costs, including equipment sizing, labor, controls and duct work.', 'Compare HVAC repair and replacement'],
+  'pest-control': ['Pest Control Quotes & Inspections', 'Compare pest control quotes after the contractor identifies the pest and affected areas. Ask which inspection, treatment and follow-up visits are included.', 'Compare pest control quotes'],
+  plumbing: ['Plumber Hiring Guide', 'Tell the plumber whether the leak, clog or loss of water affects one fixture or several. Compare diagnostic charges, the repair scope and cleanup before authorizing work.', 'Compare plumber estimates'],
+  roofing: ['Roof Repair & Replacement', 'Ask for photos of the roof damage and compare repair versus replacement for the same roof sections. Check the flashing, decking and disposal line items.', 'Compare roof repair and replacement'],
+  siding: ['Siding Repair & Replacement', 'Ask which sections of siding can be repaired, then compare the cost of a matching repair with replacement. Check moisture damage, trim and flashing in both bids.', 'Compare siding repair and replacement'],
+  'water-damage': ['Water Damage Restoration', 'Document where the water appeared once the area is safe. Ask the restoration company to price drying and monitoring separately from demolition and reconstruction.', 'Compare water damage restoration scopes'],
+  windows: ['Replacement Windows', 'Compare window quotes for the same openings, installation method and energy ratings. Ask how each installer prices flashing, trim and hidden frame repairs.', 'Compare replacement window quotes'],
+  'home-security': ['Home Security Systems', 'Compare equipment and installation costs separately from monthly monitoring. Ask what happens if service is interrupted or you cancel, and who owns the equipment.', 'Compare home security systems']
+};
+
+const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const areas = new Map();
+for (const line of fs.readFileSync(path.join(__dirname,'places.tsv'),'utf8').trim().split('\n')) {
+  const [state, city] = line.split('\t');
+  areas.set(slug(state),state);
+  areas.set(slug(state) + '/' + slug(city),city + ', ' + state);
+}
+function metadata(html, title, description) {
+  return html.replace(/(<title>)[\s\S]*?(<\/title>)/i, (_,a,b) => a + escape(title) + b)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*"/i, (_,p) => p + escape(description) + '"')
+    .replace(/(<meta\s+(?:property|name)="(?:og|twitter):title"\s+content=")[^"]*"/gi, (_,p) => p + escape(title) + '"')
+    .replace(/(<meta\s+(?:property|name)="(?:og|twitter):description"\s+content=")[^"]*"/gi, (_,p) => p + escape(description) + '"');
+}
+
+function edit(file, transform) {
+  const html = fs.readFileSync(file,'utf8');
+  const updated = transform(html);
+  if (updated === html) throw new Error('Expected search intent update in ' + file);
+  fs.writeFileSync(file,updated);
+}
+
+const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+const published = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim()));
+const badges = new Map();
+for (const [id, [term, answer, action]] of Object.entries(intent)) {
+  const national = path.join(root,id + '.html');
+  edit(national,html => {
+    if (!/<title>[\s\S]+?<\/title>/i.test(html) || !html.includes('id="browse-local-service"')) {
+      throw new Error('Missing national page markup for ' + id);
+    }
+    return metadata(html,term + ' | ' + brand,answer)
+      .replace(/(<section\b[^>]*id="browse-local-service"[^>]*>\s*)<h2>[^<]+<\/h2>/,
+        (_,p) => p + '<h2>' + escape(action) + ' by state or city</h2>');
+  });
+  edit(path.join(root,'local-services',id,'index.html'),html => {
+    const title = term + ' by State & City | ' + brand;
+    return metadata(html,title, 'Find state and city guides for ' + term.toLowerCase() + '. ' + answer)
+      .replace(/<p class="service-guide-intro">[^<]*<\/p>/,
+        '<p class="service-guide-intro">' + escape(answer) + '</p>');
+  });
+
+  let count = 0;
+  for (const url of published) {
+    if (!url.startsWith(origin + '/' + id + '/')) continue;
+    const route = new URL(url).pathname;
+    const parts = route.split('/').filter(Boolean);
+    if (parts.length < 2 || parts.length > 3) continue;
+    const place = areas.get(parts.slice(1).join('/'));
+    if (!place || researched[route]) continue;
+    const file = path.join(root,route,'index.html');
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file,'utf8');
+    if (!html.includes('class="service-guide-columns"') || !html.includes('class="service-guide-intro"')) continue;
+    const title = term + ' in ' + place;
+    const summary = term + ' in ' + place + '. ' + answer;
+    const lead = /<p class="service-guide-intro">[^<]*<\/p>/;
+    if (!lead.test(html)) continue;
+    const updated = metadata(html,title + ' | ' + brand,summary)
+      .replace(lead, '<p class="service-guide-intro" data-search-intent>' + escape(answer) + '</p>')
+      .replace('<h2>What should I ask before I move forward?</h2>', '<h2>' + escape(action) + '</h2>')
+      .replace('<h2>Make your comparison easier</h2>', '<h2>Details to check before deciding</h2>');
+    fs.writeFileSync(file,updated);
+    count++;
+  }
+  if (!count) throw new Error('No updated state or city guides for ' + id);
+  badges.set(id,count);
+}
+
+edit(path.join(root,'pest-control/washington/seattle/index.html'), html => {
+  const section = '<section class="section" id="seattle-termites"><div class="container"><h2>Are there termites in Seattle?</h2>' +
+    '<p>Yes. Washington State University Extension identifies dampwood and subterranean termites in the region. Dampwood termites are associated with wet or decaying wood, so ask the inspector to check for moisture problems and identify the species before recommending treatment.</p>' +
+    '<p>When comparing Seattle pest control quotes, ask whether the inspection fee is included, what the quote covers and when a follow-up visit is needed.</p>' +
+    '<p><a href="https://pestsense.cahnrs.wsu.edu/fact-sheet/termites/">Washington State University Extension termite identification guide</a></p></div></section>';
+  const anchor = '<section class="section"><div class="container"><h2>Seattle Pest Control FAQs</h2>';
+  if (!html.includes(anchor)) throw new Error('Missing Seattle pest control FAQ anchor');
+  return metadata(html, 'Seattle Pest Control Quotes & Termite Inspections | ' + brand,
+    'Find out which termites occur around Seattle and what to ask before comparing pest control quotes, inspections and follow-up visits.')
+    .replace(anchor,section + anchor);
+});
+
+edit(path.join(root,'index.html'),html => metadata(html,
+  'Insurance, Benefits & Home Service Guides | ' + brand,
+  'Find consumer guides by state and city. Compare insurance and coverage options, get help with benefits, and learn what to check before hiring home service contractors.')
+  .replace('<h1>Get the Consumer Support Help You Need — Free</h1>', '<h1>Find help with insurance, benefits and home services</h1>'));
+
+if (Object.keys(intent).length !== Object.keys(verticals).length) throw new Error('Incomplete search intent coverage');
+console.log('Updated search intent on ' + [...badges.values()].reduce((a,b) => a+b,0) + ' state and city guides across ' + badges.size + ' verticals, plus national and directory pages.');
+console.log(JSON.stringify(Object.fromEntries(badges)));
