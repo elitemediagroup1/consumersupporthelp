@@ -1,0 +1,22 @@
+[
+  {
+    "state": "washington",
+    "city": "Seattle",
+    "slug": "seattle",
+    "sampleZip": "98118",
+    "question": "Will police respond to my monitored alarm in Seattle?",
+    "answer": "Seattle Police requires supporting evidence for a police dispatch requested by an alarm company. Ask what evidence your monitoring provider can submit, how it verifies an alert and what happens if it cannot confirm one.",
+    "comparison": "If you want a camera at an entry exposed to rain, ask whether the installer will adjust the mount or reseal the connection if the view is repeatedly obscured. Compare the service-call fee, equipment ownership and monthly monitoring charge in writing.",
+    "source": "https://www.seattle.gov/police/community-policing/community-programs/monitored-alarms"
+  },
+  {
+    "state": "washington",
+    "city": "Tacoma",
+    "slug": "tacoma",
+    "sampleZip": "98404",
+    "question": "What should I ask about alarm fees in Tacoma?",
+    "answer": "Tacoma publishes rules and fees for alarm operators and false alarms. Ask your monitoring provider which charges it pays, which it may pass through to you, and how you will receive notice of a false alarm.",
+    "comparison": "If you already have a monitored system, request separate prices for reusing existing sensors, switching monitoring providers and replacing hardware. Confirm which sensors work with the new panel and whether a switch triggers any cancellation or service fees.",
+    "source": "https://tacoma.gov/government/departments/finance/taxes-and-licenses/business-licensing/alarms/"
+  }
+]
