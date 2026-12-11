@@ -81,8 +81,7 @@ function wireLeadForms(){
         return;
       }
       if(!window.LEAD_ENDPOINT){
-        if(status){ status.textContent = "Thanks! We received your info and will be in touch shortly."; status.className = "status ok"; }
-        form.reset();
+        if(status){ status.textContent = "This form is unavailable. Use the service page to find contact options."; status.className = "status err"; }
         return;
       }
       if(btn){ btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Sending..."; }
@@ -116,8 +115,7 @@ function wireSignup(){
       var email  = emailEl ? emailEl.value.trim() : "";
       if(!email){ if(status){ status.textContent = "Please enter an email."; } return; }
       if(!window.LEAD_ENDPOINT){
-        if(status){ status.textContent = "Thanks! You're on the list."; }
-        form.reset();
+        if(status){ status.textContent = "Email signup is temporarily unavailable."; }
         return;
       }
       fetch(window.LEAD_ENDPOINT, {
