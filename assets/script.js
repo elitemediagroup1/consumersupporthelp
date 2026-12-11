@@ -37,15 +37,15 @@ function wireHeader(){
   var toggle = document.querySelector(".nav-toggle");
   var nav    = document.querySelector(".nav");
   if(toggle && nav){
-    toggle.addEventListener("click", function(){ nav.classList.toggle("open"); });
+    toggle.addEventListener("click", function(){ toggle.setAttribute("aria-expanded", String(nav.classList.toggle("open"))); });
   }
   document.querySelectorAll(".nav > li > .nav-link").forEach(function(link){
     link.addEventListener("click", function(e){
       if(window.innerWidth <= 720){
         var li = link.parentElement;
-        if(li.querySelector(".dropdown")){
+        if(li.querySelector(".dropdown, .nav-dropdown-menu")){
           e.preventDefault();
-          li.classList.toggle("open");
+          link.setAttribute("aria-expanded", String(li.classList.toggle("open")));
         }
       }
     });
