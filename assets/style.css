@@ -634,6 +634,15 @@ p{margin:0 0 1em;}
 }
 .nav-dropdown:hover .nav-dropdown-menu,
 .nav-dropdown:focus-within .nav-dropdown-menu{display:block;}
+.nav-dropdown-menu{max-height:min(65vh,34rem);overflow-y:auto;}
+@media (max-width:720px){
+  .nav{max-height:75vh;overflow-y:auto;}
+  .nav-dropdown-menu{position:static;max-height:none;min-width:0;box-shadow:none;margin-left:12px;}
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu{display:none;}
+  .nav-dropdown.open .nav-dropdown-menu{display:block;}
+}
+
 
 /* ============================================================
    Pest Control City Page Styles (moved from inline)

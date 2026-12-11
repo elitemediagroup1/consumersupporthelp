@@ -205,7 +205,13 @@ roofing:     { name: "Roofing",             url: "/roofing.html",              e
 bathroom:    { name: "Bathroom Remodeling", url: "/bathroom-remodeling.html",  emoji: "🛁" },
 water:       { name: "Water Damage",        url: "/water-damage.html",         emoji: "💧" },
 windows:     { name: "Windows",             url: "/windows.html",              emoji: "🪟" },
-gutters:     { name: "Gutters",             url: "/gutters.html",              emoji: "🌧️" }
+gutters:     { name: "Gutters",             url: "/gutters.html",              emoji: "🌧️" },
+hvac: { name: "Heating & Cooling (HVAC)", url: "/hvac", emoji: "" },
+appliance_repair: { name: "Appliance Repair", url: "/appliance-repair", emoji: "" },
+electrical: { name: "Electrical Services", url: "/electrical", emoji: "" },
+flooring: { name: "Flooring Installation", url: "/flooring", emoji: "" },
+plumbing: { name: "Plumbing Services", url: "/plumbing", emoji: "" },
+siding: { name: "Siding Repair & Replacement", url: "/siding", emoji: "" }
 };
 
 // First question: which service?
@@ -218,7 +224,13 @@ options: [
 { label: "Bathroom remodel",          service: "bathroom" },
 { label: "Water damage / flooding",   service: "water" },
 { label: "Window replacement",        service: "windows" },
-{ label: "Gutters",                   service: "gutters" }
+{ label: "Gutters",                   service: "gutters" },
+{ label: "Heating & Cooling (HVAC)", service: "hvac" },
+{ label: "Appliance Repair", service: "appliance_repair" },
+{ label: "Electrical Services", service: "electrical" },
+{ label: "Flooring Installation", service: "flooring" },
+{ label: "Plumbing Services", service: "plumbing" },
+{ label: "Siding Repair & Replacement", service: "siding" }
 ]
 };
 
@@ -332,7 +344,7 @@ askCommon();
 function showMatched(){
 var svc = SERVICES[state.service];
 addThem("Perfect — based on your answers, " + svc.name + " is the right fit. " + svc.emoji, function(){
-addThem("I'll send you to our " + svc.name + " page where you can read up on your options and connect with a local pro.", function(){
+addThem("I'll send you to our " + svc.name + " page where you can review your options and ask about availability for your ZIP code.", function(){
 actions.innerHTML = '';
 var ctaWrap = document.createElement('div');
 ctaWrap.className = 'chat-cta-row';
