@@ -1,5 +1,5 @@
 [build]
-command = "node tools/home-security/build.cjs && node tools/build-service-guides.cjs && node tools/local-directory/build.cjs && node tools/local-directory/build-call-links.cjs && node tools/normalize-sitemap-canonicals.cjs && node tools/local-directory/qualify-search-pages.cjs && node tools/local-directory/add-medicare-local-data.cjs"
+command = "node tools/home-security/build.cjs && node tools/build-service-guides.cjs && node tools/local-directory/build.cjs && node tools/local-directory/build-call-links.cjs && node tools/normalize-sitemap-canonicals.cjs && node tools/local-directory/qualify-search-pages.cjs && node tools/local-directory/add-medicare-local-data.cjs && node tools/local-directory/add-housing-local-data.cjs"
 publish = "."
 functions = "netlify/functions"
 
