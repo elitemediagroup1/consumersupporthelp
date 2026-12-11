@@ -1,5 +1,5 @@
 [build]
-command = "node tools/home-security/build.cjs"
+command = "node tools/home-security/build.cjs && node tools/normalize-sitemap-canonicals.cjs"
 publish = "."
 functions = "netlify/functions"
 
