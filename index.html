@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/homepage-finder.css">
   <link rel="canonical" href="https://consumersupporthelp.com/">
   <script type="application/ld+json">
   {
@@ -63,18 +64,22 @@
   </div>
 </section>
 
-<section class="container local-guide-finder" aria-labelledby="local-guide-title">
-  <h2 id="local-guide-title">Find help in your state or city</h2>
-  <p>Choose a service and state. Select a city to narrow your search.</p>
-  <form id="local-guide-form" hidden>
-    <label>Service<select name="service" required><option value="">Choose a service</option></select></label>
-    <label>State<select name="state" required><option value="">Choose a state</option></select></label>
-    <label>City (optional)<select name="city" disabled><option value="">Choose a state first</option></select></label>
-    <button class="btn btn-primary" type="submit">Find local help</button>
-  </form>
-  <p><a href="/local-services/">Browse all state and city guides</a></p>
-  <!-- local-finder-data -->
-  <!-- /local-finder-data -->
+<section class="homepage-finder" aria-labelledby="local-guide-title">
+  <div class="container homepage-finder-card">
+    <header class="homepage-finder-heading">
+      <h2 id="local-guide-title">Find help in your state or city</h2>
+      <p>Start with a service and state. Choose a city for more local guidance.</p>
+    </header>
+    <form id="local-guide-form" hidden>
+      <label><span>Service</span><span class="finder-select"><select name="service" required><option value="">Choose a service</option></select></span></label>
+      <label><span>State</span><span class="finder-select"><select name="state" required><option value="">Choose a state</option></select></span></label>
+      <label><span>City <small>optional</small></span><span class="finder-select"><select name="city" disabled><option value="">Choose a state first</option></select></span></label>
+      <button class="btn btn-primary" type="submit">Find local help <span aria-hidden="true">→</span></button>
+    </form>
+    <a class="homepage-finder-browse" href="/local-services/">Browse all state and city guides <span aria-hidden="true">↗</span></a>
+    <!-- local-finder-data -->
+    <!-- /local-finder-data -->
+  </div>
 </section>
 <script src="/assets/local-guide-finder.js" defer></script>
 
@@ -339,7 +344,7 @@
   </div>
 </section>
 
-<section class="container" style="padding-block:1.5rem"><h2>Browse local guides</h2><p><a href="/local-services/">Find home services, insurance and benefits guidance by state and city</a></p></section></main>
+</main>
 
 <div id="site-footer"></div>
 <script src="/assets/script.js" defer></script>

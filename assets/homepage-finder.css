@@ -1,0 +1,128 @@
+.homepage-finder {
+  padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem);
+  background: #eef5f2;
+}
+
+.homepage-finder .homepage-finder-card {
+  max-width: 71rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #ccded6;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 12px 32px #173b2f13;
+}
+
+.homepage-finder-heading h2 {
+  margin: 0 0 .35rem;
+  color: #173b32;
+  font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+  line-height: 1.14;
+}
+
+.homepage-finder-heading p {
+  margin: 0;
+  color: #445d55;
+}
+
+.homepage-finder #local-guide-form:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: .875rem;
+  margin: 1.3rem 0 .85rem;
+}
+
+.homepage-finder label {
+  display: grid;
+  gap: .4rem;
+  min-width: 0;
+  color: #213d34;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.homepage-finder small {
+  margin-left: .25rem;
+  color: #4e665d;
+  font-size: .82em;
+  font-weight: 400;
+}
+
+.finder-select {
+  position: relative;
+  min-width: 0;
+}
+
+.finder-select::after {
+  position: absolute;
+  top: 43%;
+  right: 1rem;
+  width: .45rem;
+  height: .45rem;
+  border: solid #315f4f;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+.homepage-finder select {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: .65rem 2.2rem .65rem .85rem;
+  border: 1px solid #8ba99e;
+  border-radius: .65rem;
+  background: #fafcfb;
+  color: #1e3930;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.homepage-finder select:disabled {
+  background: #edf2ef;
+  color: #52655e;
+  opacity: 1;
+}
+
+.homepage-finder button {
+  justify-content: center;
+  gap: .65rem;
+  min-height: 52px;
+  padding-inline: 1.15rem;
+  border-radius: .65rem;
+  background: #126448;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.homepage-finder button:hover { background: #094d37; }
+
+.homepage-finder :is(a, button, select):focus-visible {
+  outline: 3px solid #146849;
+  outline-offset: 3px;
+}
+
+.homepage-finder-browse {
+  display: inline-block;
+  margin-top: .25rem;
+  color: #155942;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.homepage-finder-browse span { margin-left: .25rem; }
+
+@media (max-width: 900px) {
+  .homepage-finder #local-guide-form:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .homepage-finder #local-guide-form:not([hidden]) { grid-template-columns: 1fr; }
+  .homepage-finder button { width: 100%; }
+}
