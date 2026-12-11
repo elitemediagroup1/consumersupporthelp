@@ -229,6 +229,9 @@
         <div class="fe-info-card"><h3>Does no medical exam mean guaranteed acceptance?</h3><p>Simplified-issue policies can ask health questions. Guaranteed-issue policies typically do not ask health questions, but may have age restrictions or a graded benefit for certain deaths in the early policy years. Ask what is paid, when and under which circumstances.</p></div>
         <div class="fe-info-card"><h3>What should I compare on two quotes?</h3><p>Ask for the premium, benefit amount, effective date, any graded benefit or exclusions, and what happens if payments stop. Compare the same benefit amount and review the actual policy before enrolling.</p></div>
       </div>
+      <h3>What could two policies pay on the same claim?</h3>
+      <p>Consider two hypothetical $10,000 policies with different early-benefit rules. If Policy A pays its full benefit on an eligible claim, it pays $10,000. If Policy B refunds only the $600 paid in premiums plus 10% for the same early claim, it pays $660. Read the contract for the exact benefit, how long the restriction applies, and which causes of death it covers.</p>
+      <p>Prepared by Consumer Support Help. <a href="/editorial-standards/">How we research guides</a>.</p>
       <p>Sources checked December 10, 2026. <a href="https://content.naic.org/consumer/life-insurance.htm">NAIC life insurance consumer guide</a> · <a href="https://www.iii.org/article/what-is-burial-insurance">Insurance Information Institute burial insurance overview</a>.</p>
       <p><a href="https://careinmycity.com/services/final-expense/">Compare funeral costs and planning options</a> · <a href="tel:+18336915024">Call (833) 691-5024 about available coverage</a></p>
     </div>
@@ -253,7 +256,7 @@
       var INTRO = [
         "Hi 👋",
         "I'm Lucy from Consumer Support Help.",
-        "I can help you see if you qualify for up to $40,000 in final expense coverage. Mind if I ask you a few quick questions?"
+        "I can help you prepare questions about burial insurance. A licensed agent can confirm your options."
       ];
 
       var STEPS = [
@@ -368,8 +371,8 @@
       }
 
       function showQualified(){
-        addThem("Great news — based on your answers you may be eligible for up to $40,000 in final expense coverage. 🎉", function(){
-          addThem("Tap below to speak with a licensed agent now and lock in your rate.", function(){
+        addThem("A licensed agent can explain which policy options may be available.", function(){
+          addThem("Tap below to speak with a licensed agent about current rates and policy terms.", function(){
             actions.innerHTML = '';
             var ctaWrap = document.createElement('div');
             ctaWrap.className = 'chat-cta-row';

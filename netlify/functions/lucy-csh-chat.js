@@ -39,7 +39,7 @@ Free quotes, no obligation
 Phone: (833) 691-5024
 Tel: tel:18336915024
 Coverage: National
-Services: Whole life policies $5,000-$25,000, no medical exam required, ages 50-85, coverage for funeral costs and end-of-life expenses, plans from under $1 per day
+Services: General information about final expense policies. A licensed agent can confirm availability, age limits, benefit amounts, underwriting and pricing.
 Free consultation, no obligation
 
 5. HOME INSURANCE
