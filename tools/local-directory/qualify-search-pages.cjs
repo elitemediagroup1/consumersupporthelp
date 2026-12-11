@@ -58,8 +58,11 @@ for (const vertical of Object.keys(verticals)) {
   walk(path.join(root, vertical), '/' + vertical + '/', vertical);
   walk(path.join(root, 'local-services', vertical), '/local-services/' + vertical + '/', vertical);
 }
+const header = path.join(root, 'header.html');
+fs.writeFileSync(header, fs.readFileSync(header, 'utf8').replaceAll('href="/home-insurance/"', 'href="/home-insurance"'));
+hideFromSearch.add(origin + '/home-insurance/');
 const xml = fs.readFileSync(sitemap, 'utf8')
   .replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, url) => hideFromSearch.has(url) ? '' : entry)
   .replace('</urlset>', '  <url><loc>' + origin + '/editorial-standards/</loc></url>\n</urlset>');
 fs.writeFileSync(sitemap, xml);
-console.log('Search eligibility checked. ' + hideFromSearch.size + ' directory URLs remain browseable with noindex.');
+console.log('Search eligibility checked. ' + (hideFromSearch.size - 1) + ' directory URLs remain browseable with noindex.');
