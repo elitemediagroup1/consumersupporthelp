@@ -684,3 +684,22 @@ p{margin:0 0 1em;}
 .organic-close h2{color:#fff;}
 .organic-close p{color:#fff;font-size:1.1rem;max-width:720px;margin:0 auto;}
 @media (max-width:640px){.neighborhoods-list,.cities-list{column-count:1;}}
+
+.local-guide-finder{max-width:1100px;margin:auto;padding-block:clamp(1.5rem,4vw,3rem);}
+.local-guide-finder h2,.local-guide-finder p{margin-bottom:.65rem;}
+.local-guide-finder form:not([hidden]){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end;gap:.75rem;margin:1rem 0;
+}
+.local-guide-finder label{display:grid;gap:.35rem;font-weight:600;min-width:0;}
+.local-guide-finder select,.local-guide-finder button{min-height:44px;font:inherit;}
+.local-guide-finder select{
+  width:100%;min-width:0;padding:.5rem .7rem;border:1px solid #9ca8ac;
+  border-radius:.45rem;background:#fff;color:#172b30;
+}
+@media (max-width:850px){
+  .local-guide-finder form:not([hidden]){grid-template-columns:1fr 1fr;}
+}
+@media (max-width:540px){
+  .local-guide-finder form:not([hidden]){grid-template-columns:1fr;}
+}

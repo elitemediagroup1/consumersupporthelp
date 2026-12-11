@@ -68,6 +68,21 @@ function list(items) {
 }
 
 if (states.size !== 50 || Object.keys(verticals).length !== 19) throw new Error('Expected 50 states and 19 verticals');
+const finderData = {
+  services: Object.entries(verticals).map(([id, [name]]) => [id, name]),
+  states: [...states].map(([state, places]) => [
+    slug(state), state, places.map(([city]) => [slug(city), city])
+      .sort((a,b) => a[1].localeCompare(b[1], 'en-US')),
+  ]),
+};
+const homepagePath = path.join(root, 'index.html');
+const finderBlock = /<!-- local-finder-data -->[\s\S]*?<!-- \/local-finder-data -->/;
+const homepageHtml = fs.readFileSync(homepagePath, 'utf8');
+if (!finderBlock.test(homepageHtml)) throw new Error('Missing homepage finder markup');
+fs.writeFileSync(homepagePath, homepageHtml.replace(finderBlock, () =>
+  '<!-- local-finder-data -->\n<script id="local-guide-data" type="application/json">' +
+  JSON.stringify(finderData).replaceAll('<', '\\u003c') +
+  '</script>\n<!-- /local-finder-data -->'));
 const rootCrumbs = [['Home','/'], ['Local guides',locator]];
 save(locator, 'Browse consumer guides by state', 'Find insurance, benefits and home-service guidance by state and city.', rootCrumbs,
   '<p>Choose a service to browse state and city planning guides.</p>' +
