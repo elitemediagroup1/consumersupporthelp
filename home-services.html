@@ -336,7 +336,7 @@ addThem("I'll send you to our " + svc.name + " page where you can read up on you
 actions.innerHTML = '';
 var ctaWrap = document.createElement('div');
 ctaWrap.className = 'chat-cta-row';
-ctaWrap.innerHTML = '<a href="' + svc.url + '" class="chat-call-btn">Continue to ' + svc.name + ' →</a><div style="margin-top:10px;font-size:13px;color:var(--muted);">or <a href="tel:+18000000000" style="color:var(--teal-800);font-weight:700;">call (800) 000-0000</a></div>';
+ctaWrap.innerHTML = '<a href="' + svc.url + '" class="chat-call-btn">Continue to ' + svc.name + ' →</a>';
 actions.parentNode.replaceChild(ctaWrap, actions);
 });
 });
