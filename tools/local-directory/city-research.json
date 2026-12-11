@@ -1,0 +1,37 @@
+{
+  "/windows/maine/portland/": {
+    "question": "Do replacement windows need historic review in Portland, Maine?",
+    "answer": "Check whether your address is in a local historic district or individually designated before ordering a window. Portland’s historic review materials list replacement windows, including storm windows and screens, among exterior changes that may require approval on eligible properties.",
+    "sections": [
+      ["Give the reviewer something to compare", "Photograph the exterior elevation and each existing opening. Ask your installer for the product drawing, frame material, sash profile, grille pattern and exterior finish. Send those details with the address when you ask the city whether your scope requires review."],
+      ["Price repair and replacement separately", "Ask for separate written options for repairing the existing sash, adding or replacing a storm window, and replacing the full unit. Identify which option changes visible details before committing to an order."],
+      ["What if the work also changes the opening?", "Describe a widened opening, changed sill or altered exterior trim separately when contacting the city. Ask which reviews apply to the project as scoped and whether a separate building permit is needed."]
+    ],
+    "source": ["Portland historic review materials and alteration checklist", "https://parcelsfolder.portlandmaine.gov/Files/028/028%20%20I005/Historic%20Preservation/HP.2016-129.Historic%20Preservation%20Project/2.%20Documents/96%20Federal%20St%20Historic%20Review%20Application.pdf#page=6"],
+    "checked": "2026-12-10"
+  },
+  "/windows/maine/bangor/": {
+    "question": "What should Bangor homeowners bring to a historic window review?",
+    "answer": "If your property is subject to historic review, check Bangor’s Historic Preservation Application before buying windows. In a published replacement decision, the commission evaluated whether deteriorated features could be repaired and whether the proposed replacement materials and appearance matched the existing features.",
+    "sections": [
+      ["Document why repair or replacement is proposed", "Ask the contractor to describe the failed parts of each opening and explain whether sash repair is feasible. Use before photos and window specifications to make it easy to see where materials or design would change."],
+      ["Ask about downtown design review", "Tell the city if your address is in the Bangor Center Revitalization Area. The commission’s published decision discusses how a Certificate of Appropriateness and Design Review were handled on that project. Confirm how the process applies to your address."],
+      ["Keep the quote aligned with the reviewed product", "Record the model, exterior finish, grille configuration and opening on the contractor’s proposal. Ask the city how to handle substitutions if the approved option becomes unavailable."]
+    ],
+    "source": ["Bangor Planning Division window replacement decision", "https://www.bangormaine.gov/AgendaCenter/ViewFile/ArchivedAgenda/_09102026-1105#page=12"],
+    "secondary": ["Bangor Historic Preservation permit and application directory", "https://www.bangormaine.gov/538/Permits-Applications"],
+    "checked": "2026-12-10"
+  },
+  "/windows/maine/lewiston/": {
+    "question": "How should I check permitting for a window project in Lewiston, Maine?",
+    "answer": "Start with Lewiston’s building permits directory and describe the proposed work to the city. Lewiston’s published permitting details distinguish window replacement from other building work and flag that the size of the building or its unit count can affect whether a design professional is needed.",
+    "sections": [
+      ["Have the building and opening details ready", "Tell the city whether the project is in a single-family house or a multiunit building, whether it changes the size or position of existing openings, and which floors and rooms are affected."],
+      ["Separate a straight replacement from structural work", "Ask the contractor to show which prices cover installing a unit in an existing opening and which cover framing or wall changes. Confirm which drawings or specifications the city wants for the planned scope."],
+      ["Agree who handles the paperwork", "Before signing, confirm who applies for the permit if required, who schedules inspections, and whether those costs are included in the written quote."]
+    ],
+    "source": ["Lewiston permit applications", "https://www.lewistonmaine.gov/210/Permits"],
+    "secondary": ["Lewiston permitting details for window replacement", "https://www.lewistonmaine.gov/DocumentCenter/View/15925#page=7"],
+    "checked": "2026-12-10"
+  }
+}

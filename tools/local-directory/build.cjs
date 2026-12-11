@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const verticals = require('./verticals.cjs');
 const details = require('./guide-details.cjs');
+const cityResearch = require('./city-research.json');
 
 const root = path.resolve(__dirname, '../..');
 const origin = 'https://consumersupporthelp.com';
@@ -68,6 +69,21 @@ function save(route, title, description, crumbs, body, existingSection = '') {
   }
   fs.mkdirSync(path.dirname(file), {recursive:true});
   fs.writeFileSync(file, document(route, title, description, crumbs, body));
+}
+
+const publishedResearch = new Set();
+function researchedContent(route, record) {
+  if (!record.question || !record.answer || record.sections?.length < 3 ||
+      !record.source || !/^https:\/\//.test(record.source[1]) || !/^\d{4}-\d{2}-\d{2}$/.test(record.checked)) {
+    throw new Error('Incomplete city research: ' + route);
+  }
+  publishedResearch.add(route);
+  const sources = [record.source, record.secondary].filter(Boolean);
+  return '<div class="service-guide-columns"><article class="service-guide-panel" data-city-research><h2>' +
+    escape(record.question) + '</h2><p>' + escape(record.answer) + '</p>' +
+    record.sections.map(([heading, answer]) => '<h2>' + escape(heading) + '</h2><p>' + escape(answer) + '</p>').join('') +
+    '</article><aside class="service-guide-sources"><h2>Local sources</h2>' + list(sources.map(([label, href]) => [href,label])) +
+    '<p class="service-guide-note">Sources checked ' + escape(record.checked) + '.</p></aside></div>';
 }
 
 function list(items) {
@@ -137,16 +153,19 @@ for (const [id, [name, question, answer, checklist, sourceLabel, sourceUrl]] of 
       const route = stateRoute + slug(city) + '/';
       const year = state === 'Hawaii' ? '2020 Census' : '2025 Census population estimate';
       const source = state === 'Hawaii' ? hawaii : census;
+      const research = cityResearch[route];
       save(route, name + ' in ' + city + ', ' + state,
+        research ? research.question + ' Read local guidance and find the city sources.' :
         'Find ' + name.toLowerCase() + ' planning guidance for ' + city + ', with questions to ask and official resources for ' + state + '.',
         [...stateCrumbs, [city,route]],
-        answerBlock + '<section class="service-guide-panel"><h2>Check availability in ' + escape(city) + '</h2><p>Use your address or ZIP code when asking about local requirements, availability or eligibility.</p>' +
+        (research ? researchedContent(route, research) : answerBlock) + '<section class="service-guide-panel"><h2>Check availability in ' + escape(city) + '</h2><p>Use your address or ZIP code when asking about local requirements, availability or eligibility.</p>' +
         '<p class="service-guide-note">Area reference: ' + escape(population.toLocaleString('en-US')) + ' residents (' + link(source,year) + ').</p>' +
         list([[stateRoute,'Browse more ' + state + ' cities'], [national,'Read the national ' + name + ' guide']]) + '</section>');
     }
   }
 }
 
+if (publishedResearch.size !== Object.keys(cityResearch).length) throw new Error('City research route missing from generator');
 if (currentRoutes.size !== 10470) throw new Error('Unexpected local directory size: ' + currentRoutes.size);
 let xml = fs.readFileSync(sitemap, 'utf8');
 const listed = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
