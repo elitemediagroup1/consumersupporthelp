@@ -352,7 +352,7 @@
     } catch (err) {
       if (typing) typing.remove();
       appendLucyCSHMsg(
-        'Sorry, something went wrong. Call us at <a href="tel:+18882094812" style="color:#1a6b3c;font-weight:700">(888) 209-4812</a>.',
+        'Sorry, something went wrong. Call us at <a href="tel:18882094812" style="color:#1a6b3c;font-weight:700">(888) 209-4812</a>.',
         'lucy'
       );
     }

@@ -772,12 +772,12 @@ a{color:var(--csh-teal-dark);}
         if(finished) return;
         finished = true;
         document.removeEventListener('callgrid:numberAssigned', assigned);
-        resolve(number || '+18554484993');
+        resolve(number || '18554484993');
       }
       function assigned(event){
         var number = event.detail && event.detail.phoneNumber;
         if(!/^\+?\d{10,15}$/.test(String(number || '').replace(/[^\d+]/g,''))) return;
-        number = String(number).replace(/[^\d+]/g,'');
+        number = String(number).replace(/\D/g,'');
         document.querySelectorAll('a[data-call]').forEach(function(link){ link.href = 'tel:' + number; });
         finish(number);
       }

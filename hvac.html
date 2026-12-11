@@ -439,23 +439,17 @@
      Replace the placeholder below with the approved number before production.
      Format example: tel:+1XXXXXXXXXX  /  display: (XXX) XXX-XXXX
      ========================================================= -->
-<!-- DEVELOPER NOTE: This is the ONLY place the HVAC phone number is defined.
-       EVERY click-to-call element on this page (and in assets/hvac-diagnostic.js)
-       MUST read from window.HVAC_PHONE_NUMBER via the [data-call] hook below.
-       Do NOT hardcode a phone number anywhere else. To launch, set tel + display
-       here once and all CTAs update globally. While the placeholder is in place,
-       all [data-call] buttons safely fall back to the on-page diagnostic. -->
   <script>
   window.HVAC_PHONE_NUMBER = {
-    tel: "REPLACE_WITH_APPROVED_NUMBER",   // e.g. "+1XXXXXXXXXX"
-    display: "REPLACE_WITH_APPROVED_NUMBER" // e.g. "(XXX) XXX-XXXX"
+    tel: "18554484993",
+    display: "(855) 448-4993"
   };
   (function(){
     var cfg = window.HVAC_PHONE_NUMBER || {};
     var hasNumber = cfg.tel && cfg.tel.indexOf("REPLACE_WITH") === -1;
     document.querySelectorAll('[data-call]').forEach(function(a){
       if(hasNumber){
-        a.setAttribute('href','tel:' + cfg.tel.replace(/[^+0-9]/g,''));
+        a.setAttribute('href','tel:' + cfg.tel.replace(/\D/g,''));
         if(cfg.display){ a.setAttribute('aria-label','Call an HVAC professional at ' + cfg.display); }
       } else {
         // Until a number is configured, keep buttons safe and obvious for QA.

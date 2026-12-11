@@ -62,7 +62,7 @@
     var hasNumber = cfg.tel && cfg.tel.indexOf("REPLACE_WITH") === -1;
     mount.querySelectorAll("[data-call]").forEach(function (a) {
       if (hasNumber) {
-        a.setAttribute("href", "tel:" + cfg.tel.replace(/[^+0-9]/g, ""));
+        a.setAttribute("href", "tel:" + cfg.tel.replace(/\D/g, ""));
         if (cfg.display) a.setAttribute("aria-label", "Call an HVAC professional at " + cfg.display);
       } else {
         a.setAttribute("href", "#related");
