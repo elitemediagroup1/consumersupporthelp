@@ -63,3 +63,6 @@ from = "/home-insurance.html"
 to = "/home-insurance/"
 status = 301
 force = false
+
+[[plugins]]
+package = "./netlify/plugins/indexnow"

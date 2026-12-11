@@ -97,7 +97,7 @@ CRITICAL RULES:
 - Never say "best" or "guaranteed"
 - For home security, direct the visitor to the page for a callback. For phone-based services, recommend calling for quotes and eligibility
 - Add when relevant: "Consumer Support Help is a free matching service — not a provider or insurer."
-- For SSDI, mass torts, and debt settlement direct to the page rather than a phone number
+- For mass torts and debt settlement, direct visitors to the appropriate page. For SSDI, use the approved phone directory.
 - If unsure which vertical fits ask one clarifying question
 
 OPENING MESSAGE:
@@ -143,7 +143,12 @@ exports.handler = async (event) => {
     return {
       statusCode: 200,
       headers,
-      body: JSON.stringify({ content: response.content })
+      body: JSON.stringify({ content: response.content.map(block => {
+        if (block.type !== 'text') return block;
+        const allowed = new Set(Object.values(approvedDids));
+        return { ...block, text: block.text.replace(/\[([^\]]+)\]\(tel:\+?(\d+)\)/gi,
+          (match, label, did) => allowed.has(did) ? '[' + label + '](tel:' + did + ')' : 'Use the service directory for contact information') };
+      }) })
     };
   } catch (error) {
     return {
