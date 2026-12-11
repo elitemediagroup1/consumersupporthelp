@@ -306,7 +306,7 @@
     var div = document.createElement('div');
     div.className = 'lucy-csh-msg ' + sender;
     div.innerHTML = text.replace(
-      /\[([^\]]+)\]\((tel:[^)]+|\/home-security)\)/g,
+      /\[([^\]]+)\]\((tel:1\d{10}|\/home-security|\/local-services\/)\)/g,
       '<a href="$2" style="color:' + (sender === 'user' ? 'white' : '#1a6b3c') + ';font-weight:700">$1</a>'
     );
     msgs.appendChild(div);
@@ -352,7 +352,7 @@
     } catch (err) {
       if (typing) typing.remove();
       appendLucyCSHMsg(
-        'Sorry, something went wrong. Call us at <a href="tel:18882094812" style="color:#1a6b3c;font-weight:700">(888) 209-4812</a>.',
+        'Lucy is temporarily unavailable. [Browse the service directory](/local-services/) to find the right number.',
         'lucy'
       );
     }
