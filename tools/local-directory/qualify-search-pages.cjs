@@ -8,7 +8,8 @@ const root = path.resolve(__dirname, '../..');
 const sitemap = path.join(root, 'sitemap.xml');
 const origin = 'https://consumersupporthelp.com';
 const hideFromSearch = new Set();
-const keptLocal = new Set(['/windows/maine/']);
+const cityResearch = require('./city-research.json');
+const keptLocal = new Set(['/windows/maine/', ...Object.keys(cityResearch)]);
 const tracked = '<script defer src="/assets/service-search-measurement.js"></script>';
 const editorial = '<p class="service-guide-note">Prepared by Consumer Support Help using the public sources linked on this page. <a href="/editorial-standards/">How we research guides</a></p>';
 const callTop = /<div\b[^>]*data-service-call="top"[^>]*>[\s\S]*?<\/div>/i;
@@ -21,6 +22,7 @@ function update(file, route, vertical) {
   const segments = route.split('/').filter(Boolean);
   const isGeo = segments.length >= 2 && segments[0] === vertical;
   const generated = isGeo && html.includes('class="service-guide-columns"');
+  if (cityResearch[route] && !html.includes('data-city-research')) throw new Error('Missing researched content: ' + route);
   const listing = segments[0] === 'local-services' && segments.length > 1;
   const excludedMarket = vertical === 'home-security' && isGeo && excluded.some(state =>
     state.toLowerCase().replaceAll(' ', '-') === segments[1]);
