@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const verticals = require('./verticals.cjs');
+const details = require('./guide-details.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const origin = 'https://consumersupporthelp.com';
@@ -39,13 +40,19 @@ function document(route, title, description, crumbs, body) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | Consumer Support Help</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${origin+route}">
-<link rel="stylesheet" href="/assets/style.css"><script type="application/ld+json">${schema}</script>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/service-guide.css"><script type="application/ld+json">${schema}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M3FTEYNNQ0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M3FTEYNNQ0');</script>
 <script defer src="/assets/script.js"></script></head><body><div id="site-header"></div>
-<main class="container" style="max-width:820px;padding-block:3rem"><nav aria-label="Breadcrumb">${crumbs.slice(0,-1).map(([label, href]) => link(href,label)).join(' / ')}</nav>
+<main class="service-guide">
+<div class="service-guide-hero"><div class="service-guide-wrap">
+<nav class="service-guide-crumbs" aria-label="Breadcrumb">${crumbs.slice(0,-1).map(([label, href]) => link(href,label)).join(' / ')}</nav>
 <h1>${escape(title)}</h1>
-${body}</main><div id="site-footer"></div></body></html>\n`;
+<p class="service-guide-intro">${escape(description)}</p>
+<!-- service-guide-top-call -->
+</div></div>
+<div class="service-guide-wrap service-guide-content">${body}</div>
+</main><div id="site-footer"></div></body></html>\n`;
 }
 
 function save(route, title, description, crumbs, body, existingSection = '') {
@@ -64,7 +71,7 @@ function save(route, title, description, crumbs, body, existingSection = '') {
 }
 
 function list(items) {
-  return '<ul>' + items.map(([url, label]) => '<li>' + link(url,label) + '</li>').join('') + '</ul>';
+  return '<ul class="service-guide-links">' + items.map(([url, label]) => '<li>' + link(url,label) + '</li>').join('') + '</ul>';
 }
 
 if (states.size !== 50 || Object.keys(verticals).length !== 19) throw new Error('Expected 50 states and 19 verticals');
@@ -112,13 +119,20 @@ for (const [id, [name, question, answer, checklist, sourceLabel, sourceUrl]] of 
     const stateRoute = localState(id,state);
     const stateCrumbs = [...directoryCrumbs, [state,stateRoute]];
     const stateOffice = 'https://www.usa.gov/states/' + slug(state);
-    const stateResources = '<p>' + link(stateOffice, state + ' government and agency directory') + ' · ' + link(sourceUrl, sourceLabel) + '</p>';
-    const answerBlock = '<h2>' + escape(question) + '</h2><p>' + escape(answer) + '</p><h2>What should I ask before taking the next step?</h2><p>' + escape(checklist) + '</p>';
-    const cityLinks = '<section id="local-service-directory"><h2>Browse ' + escape(state) + ' cities and communities</h2>' +
+    const stateResources = '<aside class="service-guide-sources"><h2>Official starting points</h2><ul><li>' +
+      link(stateOffice, state + ' government and agency directory') + '</li><li>' + link(sourceUrl, sourceLabel) + '</li></ul></aside>';
+    const detail = details[id];
+    const localNote = id === 'windows' && state === 'Maine'
+      ? '<section class="service-guide-panel"><h2>Compare window ratings for Maine</h2><p>Ask the installer to show the ENERGY STAR climate-zone rating for the exact model in your estimate. Compare how each quote addresses air sealing around the opening and whether the installer plans to retain the old frame.</p><p>' + link(sourceUrl, 'Check ENERGY STAR window ratings') + '</p></section>'
+      : '';
+    const answerBlock = '<div class="service-guide-columns"><article class="service-guide-panel"><h2>' + escape(question) + '</h2><p>' + escape(answer) +
+      '</p><h2>What should I ask before I move forward?</h2><p>' + escape(checklist) +
+      '</p><h2>Make your comparison easier</h2><ul class="service-guide-checks"><li><strong>' + escape(detail[0]) + '</strong> ' + escape(detail[1]) +
+      '</li><li><strong>' + escape(detail[2]) + '</strong> ' + escape(detail[3]) + '</li></ul></article>' + stateResources + '</div>' + localNote;
+    const cityLinks = '<section class="service-guide-cities" id="local-service-directory"><h2>Browse ' + escape(state) + ' cities and communities</h2>' +
       list(sorted.map(([city]) => [stateRoute+slug(city)+'/', city])) + '</section>';
-    save(stateRoute, name + ' in ' + state, 'Find ' + state + ' starting points for ' + name.toLowerCase() + ', including ten city and community guides.', stateCrumbs,
-      '<p>Use this guide to prepare questions and find official resources. Confirm options for your address before making a decision.</p>' +
-      answerBlock + stateResources + cityLinks, cityLinks);
+    save(stateRoute, name + ' in ' + state, 'Compare your options, prepare questions, and find ' + name.toLowerCase() + ' guidance near you in ' + state + '.', stateCrumbs,
+      answerBlock + cityLinks, cityLinks);
     for (const [city, population] of sorted) {
       const route = stateRoute + slug(city) + '/';
       const year = state === 'Hawaii' ? '2020 Census' : '2025 Census population estimate';
@@ -126,10 +140,9 @@ for (const [id, [name, question, answer, checklist, sourceLabel, sourceUrl]] of 
       save(route, name + ' in ' + city + ', ' + state,
         'Find ' + name.toLowerCase() + ' planning guidance for ' + city + ', with questions to ask and official resources for ' + state + '.',
         [...stateCrumbs, [city,route]],
-        '<p>Start with your ' + escape(city) + ' address and ZIP code when checking local requirements, service availability or eligibility.</p>' +
-        answerBlock + '<h2>Where can I check local requirements?</h2>' + stateResources +
-        '<p>Area reference: ' + escape(population.toLocaleString('en-US')) + ' residents in ' + escape(city) + ' (' + link(source,year) + ').</p>' +
-        '<p>' + link(stateRoute,'Browse more ' + state + ' cities') + ' · ' + link(national,'Read the national ' + name + ' guide') + '</p>');
+        answerBlock + '<section class="service-guide-panel"><h2>Check availability in ' + escape(city) + '</h2><p>Use your address or ZIP code when asking about local requirements, availability or eligibility.</p>' +
+        '<p class="service-guide-note">Area reference: ' + escape(population.toLocaleString('en-US')) + ' residents (' + link(source,year) + ').</p>' +
+        list([[stateRoute,'Browse more ' + state + ' cities'], [national,'Read the national ' + name + ' guide']]) + '</section>');
     }
   }
 }

@@ -38,15 +38,29 @@ function servicePage(file, id) {
     old.forEach((value, i) => { html = html.replaceAll(value, next[i] || did); });
   }
   html = html.replace(tel, 'tel:' + did);
-  // Add a static action even on pages whose older CTA only appears after chat.
-  if (!/<a\b[^>]*href=["']tel:\d+["']/i.test(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''))) {
-    const action = '<section class="container" data-service-call="' + id + '" style="padding-block:1rem">' +
-      '<h2>Ask about ' + verticals[id][0] + ' in your area</h2>' +
-      '<p>Availability depends on your ZIP code and the provider’s requirements.</p>' +
-      '<a class="btn btn-primary" href="tel:' + did + '">Call ' + format(did) + '</a></section>';
+  if (!html.includes('/assets/service-guide.css')) {
+    html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/service-guide.css"></head>');
+  }
+  const label = verticals[id][0];
+  const phoneLink = '<a class="service-call-button" href="tel:' + did + '">Call ' + format(did) + '</a>';
+  if (!html.includes('data-service-call="top"')) {
+    const top = '<div class="service-call-top" data-service-call="top">' + phoneLink +
+      '<span>Ask about options for your ZIP code.</span></div>';
+    const heroMarker = '<!-- service-guide-top-call -->';
+    html = html.includes(heroMarker) ? html.replace(heroMarker, top) :
+      html.replace(/<\/h1>/i, '$&' + top);
+  }
+  if (!html.includes('data-service-call="bottom"')) {
+    const action = '<section class="service-call-bottom" data-service-call="bottom">' +
+      '<div><h2>Ready to ask about ' + label + '?</h2>' +
+      '<p>Have your ZIP code and questions ready. Availability varies by address and provider.</p></div>' +
+      phoneLink + '</section>';
     const end = /<\/main>/i.test(html) ? /<\/main>/i : /<\/body>/i;
     if (!end.test(html)) throw new Error('Missing call action anchor: ' + file);
     html = html.replace(end, action + '$&');
+  }
+  if (!html.includes('data-service-call="top"') || !html.includes('data-service-call="bottom"')) {
+    throw new Error('Missing top or bottom call action: ' + file);
   }
   if ([...html.matchAll(tel)].some(match => match[0] !== 'tel:' + did)) {
     throw new Error('Unexpected DID in ' + file);
